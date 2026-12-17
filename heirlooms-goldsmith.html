@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heirlooms Goldsmith · Nigeria Ltd · Lagos</title>
+<meta name="description" content="Repairs, restoration and authentication of fine jewellery by master goldsmiths in Lagos, Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --coral: #C04A38;
+    --oxblood: #7E2A20;
+    --gold: #C6A152;
+    --espresso: #221A15;
+    --ivory: #F4ECDD;
+    --ivory-soft: #F9F4EC;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', system-ui, sans-serif;
+    --ease: cubic-bezier(.2,.7,.2,1);
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+    --max: 1240px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--ivory);
+    color: var(--espresso);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+  .eyebrow {
+    font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--coral); font-weight: 500;
+  }
+  .on-dark .eyebrow, .eyebrow.gold { color: var(--gold); }
+  .display {
+    font-family: var(--serif); font-weight: 500; line-height: 1.08;
+    letter-spacing: -.01em;
+  }
+  .display em { font-style: italic; font-weight: 400; color: var(--coral); }
+  .on-dark .display em { color: var(--gold); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: .75rem;
+    font: 500 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase;
+    text-decoration: none; padding: 1.15rem 1.9rem; border-radius: 999px;
+    transition: transform .3s var(--ease), background .3s, color .3s, border-color .3s;
+    cursor: pointer; border: 1px solid transparent;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .btn-gold { background: var(--gold); color: var(--espresso); }
+  .btn-gold:hover { background: #d4b165; }
+  .btn-ghost { border-color: rgba(244,236,221,.35); color: var(--ivory); }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-ivory { background: var(--ivory); color: var(--oxblood); }
+
+  /* NAV */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 100;
+    padding: 1.25rem var(--gutter);
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background .4s, padding .4s, box-shadow .4s;
+    color: var(--ivory);
+  }
+  .nav.scrolled {
+    background: rgba(244,236,221,.88);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    padding-top: .85rem; padding-bottom: .85rem;
+    box-shadow: 0 1px 0 rgba(34,26,21,.08);
+    color: var(--espresso);
+  }
+  .logo { text-decoration: none; line-height: 1; }
+  .logo b {
+    display: block; font-family: var(--serif); font-weight: 700;
+    font-size: 19px; letter-spacing: .16em;
+  }
+  .logo span {
+    display: block; margin-top: 5px; font-size: 8.5px; letter-spacing: .34em;
+    text-transform: uppercase; opacity: .6;
+  }
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+  .nav-links a:not(.btn) {
+    text-decoration: none; font-size: 11px; letter-spacing: .2em;
+    text-transform: uppercase; opacity: .8; transition: opacity .2s, color .2s;
+  }
+  .nav-links a:not(.btn):hover { opacity: 1; color: var(--gold); }
+  .nav .btn { padding: .85rem 1.4rem; font-size: 11px; }
+  .nav.scrolled .btn-ghost { border-color: var(--coral); color: var(--coral); }
+  .nav.scrolled .btn-ghost:hover { background: var(--coral); color: var(--ivory); }
+  .burger {
+    display: none; background: none; border: 0; color: inherit; cursor: pointer;
+    width: 44px; height: 44px; position: relative; z-index: 120;
+  }
+  .burger span {
+    position: absolute; left: 10px; right: 10px; height: 1.5px; background: currentColor;
+    transition: transform .35s var(--ease), top .35s var(--ease);
+  }
+  .burger span:nth-child(1) { top: 17px; }
+  .burger span:nth-child(2) { top: 25px; }
+  body.menu-open .burger span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+  body.menu-open .burger span:nth-child(2) { top: 21px; transform: rotate(-45deg); }
+  body.menu-open .nav { color: var(--ivory); background: transparent; box-shadow: none; backdrop-filter: none; }
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: 110; background: var(--espresso);
+    display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
+    padding: 0 var(--gutter); opacity: 0; pointer-events: none;
+    transition: opacity .4s var(--ease);
+  }
+  body.menu-open .mobile-menu { opacity: 1; pointer-events: auto; }
+  .mobile-menu a {
+    font-family: var(--serif); font-size: clamp(34px, 9vw, 52px);
+    color: var(--ivory); text-decoration: none;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    background: var(--espresso); color: var(--ivory);
+    min-height: 100svh; position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    padding: 7.5rem 0 5rem;
+  }
+  .hero::before {
+    content: ''; position: absolute; width: 900px; height: 900px; border-radius: 50%;
+    right: -250px; top: 50%; transform: translateY(-50%);
+    background: radial-gradient(circle, rgba(198,161,82,.16), transparent 65%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 6vw, 6rem);
+    align-items: center; position: relative;
+  }
+  .hero h1 { font-size: clamp(44px, 6.6vw, 92px); margin: 1.5rem 0 1.75rem; }
+  .hero h1 em { color: var(--gold); }
+  .hero p.lead {
+    max-width: 460px; font-size: 17px; color: rgba(244,236,221,.7); margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .hero-meta {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem; padding-top: 2rem;
+    border-top: 1px solid rgba(244,236,221,.12); max-width: 520px;
+  }
+  .hero-meta div b {
+    display: block; font-family: var(--serif); font-size: 30px; color: var(--gold);
+    font-weight: 500; line-height: 1.1;
+  }
+  .hero-meta div span {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .55;
+  }
+  .arch {
+    position: relative; justify-self: end; width: min(100%, 440px); aspect-ratio: 3/4.3;
+  }
+  .arch-img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 18px 18px;
+    filter: saturate(.9) brightness(.95);
+  }
+  .arch::after {
+    content: ''; position: absolute; inset: -14px; border-radius: 999px 999px 28px 28px;
+    border: 1px solid rgba(198,161,82,.35); pointer-events: none;
+  }
+  .float-card {
+    position: absolute; left: -2.5rem; bottom: 3.5rem; z-index: 2;
+    background: var(--ivory); color: var(--espresso); padding: 1rem 1.25rem;
+    border-radius: 14px; display: flex; gap: .9rem; align-items: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+    animation: bob 6s ease-in-out infinite;
+  }
+  .float-card .dot {
+    width: 38px; height: 38px; border-radius: 50%; background: var(--coral);
+    display: grid; place-items: center; color: var(--ivory); flex-shrink: 0;
+  }
+  .float-card .dot svg { width: 18px; height: 18px; }
+  .float-card b { display: block; font: 500 13px/1.3 var(--sans); }
+  .float-card span { font-size: 11px; opacity: .6; letter-spacing: .04em; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+
+  /* MARQUEE */
+  .marquee { background: var(--gold); color: var(--espresso); overflow: hidden; padding: 1.1rem 0; }
+  .marquee-track {
+    display: flex; width: max-content; animation: slide 38s linear infinite;
+  }
+  .marquee-track span {
+    font-family: var(--serif); font-style: italic; font-size: 22px; white-space: nowrap;
+    padding: 0 1.6rem; display: flex; align-items: center; gap: 3.2rem;
+  }
+  .marquee-track span::after { content: '◆'; font-style: normal; font-size: 9px; opacity: .6; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* LINEAGE */
+  .lineage { padding: clamp(5rem, 10vw, 9rem) 0; background: var(--ivory-soft); }
+  .lineage-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 7vw, 7rem); align-items: center;
+  }
+  .lineage-media { position: relative; }
+  .lineage-media img.main {
+    width: 100%; aspect-ratio: 4/4.6; object-fit: cover; border-radius: 4px;
+  }
+  .year-badge {
+    position: absolute; right: -1.5rem; bottom: -2rem; background: var(--oxblood); color: var(--ivory);
+    width: 150px; height: 150px; border-radius: 50%; display: grid; place-content: center;
+    text-align: center; box-shadow: 0 20px 40px rgba(126,42,32,.35);
+  }
+  .year-badge b { font-family: var(--serif); font-size: 38px; font-weight: 500; line-height: 1; color: var(--gold); }
+  .year-badge span { font-size: 9px; letter-spacing: .22em; text-transform: uppercase; margin-top: 8px; opacity: .8; }
+  .lineage h2 { font-size: clamp(34px, 4.4vw, 58px); margin: 1.25rem 0 1.75rem; }
+  .lineage p { color: rgba(34,26,21,.7); margin-bottom: 1.25rem; max-width: 520px; }
+  .sig {
+    margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(34,26,21,.12);
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--oxblood);
+  }
+
+  /* SERVICES */
+  .services { padding: clamp(5rem, 10vw, 9rem) 0; }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem); flex-wrap: wrap;
+  }
+  .section-head h2 { font-size: clamp(34px, 4.6vw, 62px); margin-top: 1rem; max-width: 640px; }
+  .section-head p { max-width: 340px; color: rgba(34,26,21,.65); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card {
+    background: var(--ivory-soft); border-radius: 18px; overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(34,26,21,.12); }
+  .card-img { aspect-ratio: 4/3.2; overflow: hidden; position: relative; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .card:hover .card-img img { transform: scale(1.06); }
+  .card-num {
+    position: absolute; top: 1rem; left: 1rem; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ivory); display: grid; place-items: center;
+    font-family: var(--serif); font-size: 15px; color: var(--coral);
+  }
+  .card-body { padding: 2rem 2rem 2.25rem; display: flex; flex-direction: column; flex: 1; }
+  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.1; margin-bottom: .75rem; }
+  .card p { color: rgba(34,26,21,.65); font-size: 15px; margin-bottom: 1.5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; }
+  .chips li {
+    list-style: none; font-size: 12px; padding: .4rem .85rem; border-radius: 999px;
+    border: 1px solid rgba(34,26,21,.14); color: rgba(34,26,21,.75);
+  }
+
+  /* GALLERY */
+  .gallery { padding: 0 0 clamp(5rem, 10vw, 9rem); }
+  .bento {
+    display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(180px, 22vw, 300px); gap: 1rem;
+  }
+  .bento figure { overflow: hidden; border-radius: 14px; position: relative; background: #2a1f18; }
+  .bento img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .bento figure:hover img { transform: scale(1.06); }
+  .b-a { grid-column: 1; grid-row: 1 / span 2; }
+  .b-b { grid-column: 2 / span 2; grid-row: 1; }
+  .b-c { grid-column: 4; grid-row: 1 / span 2; }
+  .b-d { grid-column: 2 / span 2; grid-row: 2; }
+
+  /* QUOTE */
+  .quote {
+    position: relative; color: var(--ivory); text-align: center; overflow: hidden;
+    padding: clamp(6rem, 13vw, 11rem) 0;
+    background: var(--espresso);
+  }
+  .quote-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28;
+  }
+  .quote::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, var(--espresso), transparent 25%, transparent 75%, var(--espresso));
+  }
+  .quote .wrap { position: relative; z-index: 2; }
+  .quote blockquote {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(26px, 3.8vw, 48px); line-height: 1.3; max-width: 900px; margin: 1.5rem auto 2rem;
+  }
+  .quote cite {
+    font-style: normal; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold);
+  }
+
+  /* PROCESS */
+  .process { padding: clamp(5rem, 10vw, 9rem) 0; background: var(--ivory-soft); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; counter-reset: s; }
+  .step { position: relative; padding-top: 2.5rem; border-top: 1px solid rgba(34,26,21,.18); }
+  .step::before {
+    content: ''; position: absolute; top: -4px; left: 0; width: 7px; height: 7px;
+    border-radius: 50%; background: var(--coral);
+  }
+  .step b {
+    display: block; font-family: var(--serif); font-weight: 400; font-size: 54px; line-height: 1;
+    color: var(--gold); margin-bottom: 1.25rem;
+  }
+  .step h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin-bottom: .6rem; }
+  .step p { font-size: 15px; color: rgba(34,26,21,.65); }
+
+  /* CTA */
+  .cta { background: var(--coral); color: var(--ivory); padding: clamp(5rem, 9vw, 8rem) 0; position: relative; overflow: hidden; }
+  .cta::before, .cta::after {
+    content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(244,236,221,.18);
+  }
+  .cta::before { width: 520px; height: 520px; left: -160px; top: -200px; }
+  .cta::after { width: 760px; height: 760px; right: -260px; bottom: -380px; }
+  .cta .wrap { position: relative; text-align: center; z-index: 2; }
+  .cta h2 { font-size: clamp(34px, 5vw, 66px); max-width: 780px; margin: 1.25rem auto 1.25rem; }
+  .cta h2 em { color: var(--ivory); opacity: .75; }
+  .cta p.sub { max-width: 460px; margin: 0 auto 2.5rem; opacity: .8; }
+  .cta .eyebrow { color: rgba(244,236,221,.75); }
+  .contact-row {
+    margin-top: 3rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 2.5rem;
+    font-size: 14px; opacity: .85;
+  }
+  .contact-row a { text-decoration: none; border-bottom: 1px solid rgba(244,236,221,.35); padding-bottom: 2px; }
+  .contact-row a:hover { border-color: var(--ivory); }
+
+  /* FOOTER */
+  footer { background: var(--espresso); color: rgba(244,236,221,.55); padding: 4rem 0 2rem; }
+  .foot-top {
+    display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+    padding-bottom: 2.5rem; border-bottom: 1px solid rgba(244,236,221,.08);
+  }
+  .foot-top .logo { color: var(--gold); }
+  .foot-top p { font-family: var(--serif); font-style: italic; margin-top: 1rem; max-width: 260px; font-size: 15px; }
+  .foot-links { display: flex; gap: 2.5rem; list-style: none; flex-wrap: wrap; align-self: flex-start; }
+  .foot-links a { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; }
+  .foot-links a:hover { color: var(--gold); }
+  .foot-bottom {
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    padding-top: 1.75rem; font-size: 12px;
+  }
+
+  /* Floating WhatsApp (mobile) */
+  .fab {
+    position: fixed; right: 1rem; bottom: 1rem; z-index: 90; width: 56px; height: 56px;
+    border-radius: 50%; background: var(--gold); color: var(--espresso); display: none;
+    place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.3);
+  }
+  .fab svg { width: 24px; height: 24px; }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; } .d3 { transition-delay: .3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee-track, .float-card { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .burger { display: block; }
+    .hero { padding-top: 6.5rem; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .arch { justify-self: center; width: min(78%, 380px); order: -1; margin-bottom: 1.5rem; }
+    .float-card { left: -1rem; bottom: 2rem; }
+    .lineage-grid { grid-template-columns: 1fr; }
+    .year-badge { right: 1rem; width: 120px; height: 120px; bottom: -1.5rem; }
+    .year-badge b { font-size: 30px; }
+    .cards { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
+    .b-a { grid-column: 1; grid-row: 1 / span 2; }
+    .b-b { grid-column: 2; grid-row: 1; }
+    .b-c { grid-column: 2; grid-row: 2; }
+    .b-d { grid-column: 1 / span 2; grid-row: 3; }
+    .fab { display: grid; }
+  }
+  @media (max-width: 560px) {
+    .hero-meta { gap: 1.5rem; }
+    .steps { grid-template-columns: 1fr; }
+    .float-card { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="logo">
+    <b>HEIRLOOMS</b>
+    <span>Goldsmith · Lagos</span>
+  </a>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#lineage">Lineage</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact" class="btn btn-ghost">Enquire</a></li>
+    </ul>
+  </nav>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#lineage">Lineage</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#contact">Enquire</a>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero on-dark">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow gold">Master goldsmiths · Lagos, Nigeria</p>
+      <h1 class="display">Gold that outlives the <em>hands</em> that shape it.</h1>
+      <p class="lead">Repair, restoration and authentication of fine jewellery, handled slowly by Nigerian master craftsmen. Heirlooms, kept for the generations yet to come.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://wa.me/2348106004287?text=Hello%20Heirlooms%20Goldsmith%2C%20I%27d%20like%20to%20enquire%20about%20a%20piece." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3.1.8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8zm0-21.8A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.9 11.9 0 1 0 12 0z"/></svg>
+          Start a conversation
+        </a>
+        <a class="btn btn-ghost" href="#services">Our services</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>1918</b><span>Family goldsmiths</span></div>
+        <div><b>4</b><span>Generations</span></div>
+        <div><b>3</b><span>Disciplines</span></div>
+      </div>
+    </div>
+    <div class="arch reveal d2">
+      <img class="arch-img" src="https://images.unsplash.com/photo-1789799159571-a7a4a8cb7590?auto=format&fit=crop&w=1000&h=1400&q=80" alt="Two diamond-set gold rings on a dark reflective surface" fetchpriority="high">
+      <div class="float-card">
+        <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><b>Gold purity testing</b><span>Non-destructive verification</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Repairs</span><span>Restoration</span><span>Heirloom redesign</span><span>Pearl restringing</span><span>Gold purity testing</span><span>Diamond &amp; gemstone testing</span>
+    <span>Repairs</span><span>Restoration</span><span>Heirloom redesign</span><span>Pearl restringing</span><span>Gold purity testing</span><span>Diamond &amp; gemstone testing</span>
+  </div>
+</div>
+
+<!-- LINEAGE -->
+<section class="lineage" id="lineage">
+  <div class="wrap lineage-grid">
+    <div class="lineage-media reveal">
+      <img class="main" src="https://images.unsplash.com/photo-1786840320410-a7bec09c393c?auto=format&fit=crop&w=1000&h=1150&q=80" alt="A goldsmith cutting a ring with a jeweller's saw at the bench" loading="lazy">
+      <div class="year-badge"><b>1918</b><span>Ijebu-Ode</span></div>
+    </div>
+    <div class="reveal d1">
+      <p class="eyebrow">The lineage</p>
+      <h2 class="display">The gold was always <em>in the blood.</em></h2>
+      <p>A century before this house, there was already a goldsmith in our family. In Ijebu-Ode, Joseph Banjo Esinsinade Sadare worked at the bench and, in 1918, founded Egbe Okuta Iyebiye: the Precious Stone Society.</p>
+      <p>Four generations on, a descendant has taken up the same craft. We make and mend jewellery slowly, by master hands, as objects meant to be inherited.</p>
+      <div class="sig">In the line of J.B. Sadare · Goldsmith of Ijebu-Ode</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="eyebrow">What we do</p>
+        <h2 class="display">Care for the pieces <em>you can't replace.</em></h2>
+      </div>
+      <p class="reveal d1">Three disciplines, one standard: every piece is treated as an heirloom.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1621926184057-c5e1ba8d6f6b?auto=format&fit=crop&w=800&h=640&q=75" alt="A jeweller assembling a bracelet at a bench" loading="lazy">
+          <div class="card-num">01</div>
+        </div>
+        <div class="card-body">
+          <h3>Repairs</h3>
+          <p>Careful work on the details that keep a piece safe to wear and beautiful to look at.</p>
+          <ul class="chips">
+            <li>Cleaning &amp; polish</li><li>Ring resizing</li><li>Chain repair</li><li>Stone tightening</li><li>Claw re-tipping</li><li>Shank rebuild</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card reveal d1">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1654699991520-aaaf4dd2608b?auto=format&fit=crop&w=800&h=640&q=75" alt="Close-up of a pearl necklace" loading="lazy">
+          <div class="card-num">02</div>
+        </div>
+        <div class="card-body">
+          <h3>Restoration</h3>
+          <p>Bringing inherited pieces back to life, whether a faithful restoration or a considered redesign.</p>
+          <ul class="chips">
+            <li>Jewellery restoration</li><li>Heirloom redesign</li><li>Pearl restringing</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card reveal d2">
+        <div class="card-img">
+          <img src="https://images.unsplash.com/photo-1611955167811-4711904bb9f8?auto=format&fit=crop&w=800&h=640&q=75" alt="A gold ring set with a clear stone" loading="lazy">
+          <div class="card-num">03</div>
+        </div>
+        <div class="card-body">
+          <h3>Authentication</h3>
+          <p>Know exactly what you own, with testing that never harms the piece.</p>
+          <ul class="chips">
+            <li>Gold purity testing</li><li>Diamond testing</li><li>Gemstone testing</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div class="wrap">
+    <div class="bento">
+      <figure class="b-a reveal"><img src="https://images.unsplash.com/photo-1794905039155-3edfa77bdc76?auto=format&fit=crop&w=700&h=1100&q=75" alt="Gold diamond earring and rings" loading="lazy"></figure>
+      <figure class="b-b reveal d1"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&h=600&q=75" alt="Pearl necklace with a diamond rose clasp" loading="lazy"></figure>
+      <figure class="b-c reveal d2"><img src="https://images.unsplash.com/photo-1791232776276-b18618605685?auto=format&fit=crop&w=700&h=1100&q=75" alt="Woman wearing layered gold jewellery" loading="lazy"></figure>
+      <figure class="b-d reveal d1"><img src="https://images.unsplash.com/photo-1786840320404-4c1c26980075?auto=format&fit=crop&w=1200&h=600&q=75" alt="Goldsmith using a jeweller's saw at the workbench" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote on-dark">
+  <img class="quote-bg" src="https://images.unsplash.com/photo-1789799159628-de0378420e97?auto=format&fit=crop&w=1600&h=900&q=70" alt="" loading="lazy">
+  <div class="wrap reveal">
+    <p class="eyebrow gold">Our conviction</p>
+    <blockquote>We do not chase trends, for trends are designed to be replaced. We make heirlooms.</blockquote>
+    <cite>The truest luxury is what you leave behind</cite>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="reveal">
+        <p class="eyebrow">How it works</p>
+        <h2 class="display">From your hands, <em>to ours,</em> and back.</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><b>01</b><h3>Message us</h3><p>Send photos of your piece and tell us what it needs on WhatsApp.</p></div>
+      <div class="step reveal d1"><b>02</b><h3>We assess</h3><p>A master goldsmith examines the piece and advises on the right course of work.</p></div>
+      <div class="step reveal d2"><b>03</b><h3>At the bench</h3><p>The work is done slowly and by hand, with the care an heirloom deserves.</p></div>
+      <div class="step reveal d3"><b>04</b><h3>Returned to you</h3><p>Your piece comes back ready to be worn, and ready to be passed on.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="wrap reveal">
+    <p class="eyebrow">Begin here</p>
+    <h2 class="display">Ready to entrust us with <em>your piece?</em></h2>
+    <p class="sub">Send a photo and a few words about what it needs. We'll take it from there.</p>
+    <a class="btn btn-ivory" href="https://wa.me/2348106004287?text=Hello%20Heirlooms%20Goldsmith%2C%20I%27d%20like%20to%20enquire%20about%20a%20piece." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3.1.8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8zm0-21.8A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.9 11.9 0 1 0 12 0z"/></svg>
+      Message us on WhatsApp
+    </a>
+    <div class="contact-row">
+      <a href="tel:+2348106004287">+234 (0) 810 600 4287</a>
+      <a href="mailto:info@HGoldsmith.com">info@HGoldsmith.com</a>
+      <a href="https://instagram.com/HGoldsmith.ng" target="_blank" rel="noopener">@HGoldsmith.ng</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a href="#top" class="logo"><b>HEIRLOOMS</b><span>Goldsmith · Nigeria Ltd · Lagos</span></a>
+        <p>Heirlooms for the generations yet to come.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="#lineage">Lineage</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Heirlooms Goldsmith Nigeria Ltd. All rights reserved.</span>
+      <span>Photography via Unsplash: Madeline Liu, Spencer Liao, MedicAlert UK, Paige Johnson, Gary Yost, Caesar Akbar, Cornelia Ng, Diego Sánchez</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/2348106004287" target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3.1.8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 1 1 12 21.8zm0-21.8A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.9 11.9 0 1 0 12 0z"/></svg>
+</a>
+
+<script>
+  // Nav state on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    burger.setAttribute('aria-expanded', open);
+  };
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // Scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(el => io.observe(el));
+  } else { items.forEach(el => el.classList.add('in')); }
+</script>
+</body>
+</html>
