@@ -438,17 +438,28 @@
 .post-card p{color:rgba(34,26,21,.65);max-width:640px;margin-top:.6rem}
 .post-card .meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--coral);margin-bottom:.6rem}
 .nav{color:var(--ivory)}
+body.menu-open .nav{z-index:130}
 </style>
 </head>
 <body>
-<header class="nav scrolled" id="nav" style="color:var(--espresso)">
+<header class="nav scrolled" id="nav">
   <a href="/" class="logo"><b>HEIRLOOMS</b><span>Goldsmith · Lagos</span></a>
   <nav><ul class="nav-links">
-    <li><a href="/#services">Services</a></li><li><a href="/blog/">Journal</a></li><li><a href="/#faq">FAQ</a></li>
+    <li><a href="/#lineage">Lineage</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#process">Process</a></li>
+    <li><a href="/blog/">Journal</a></li>
     <li><a href="/#contact" class="btn btn-ghost">Enquire</a></li>
   </ul></nav>
-  <a class="burger" style="display:none"></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="/#lineage">Lineage</a>
+  <a href="/#services">Services</a>
+  <a href="/#process">Process</a>
+  <a href="/blog/">Journal</a>
+  <a href="/#contact">Enquire</a>
+</div>
 <section class="page-head on-dark"><div class="wrap"><p class="eyebrow gold">Lagos</p><h1 class="display">A goldsmith in Lagos: <em>what to look for</em></h1><p class="meta">Heirlooms Goldsmith · 17 December 2026</p></div></section>
 <article class="article"><div class="prose"><p>If you are searching for a goldsmith in Lagos, whether you live in Lekki, Victoria Island, Ikoyi, Ajah or elsewhere on the Island and the Mainland, the right person is the one you can trust with a piece you cannot replace. Here is how to choose, and what good work looks like.</p>
 <h2>What a goldsmith does</h2>
@@ -476,4 +487,10 @@
 <footer><div class="wrap"><div class="foot-top"><div><a href="/" class="logo"><b>HEIRLOOMS</b><span>Goldsmith · Nigeria Ltd · Lagos</span></a><p>Heirlooms for the generations yet to come.</p></div>
 <ul class="foot-links"><li><a href="/">Home</a></li><li><a href="/blog/">Journal</a></li><li><a href="/#contact">Contact</a></li></ul></div>
 <div class="foot-bottom"><span>© 2026 Heirlooms Goldsmith Nigeria Ltd. All rights reserved.</span></div></div></footer>
+<script>
+const burger=document.getElementById('burger');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);document.body.style.overflow=o?'hidden':'';burger.setAttribute('aria-expanded',o)};
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+document.querySelectorAll('#mobileMenu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+</script>
 </body></html>
