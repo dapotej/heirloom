@@ -408,7 +408,21 @@
 .ig-tile:hover img{transform:scale(1.06);opacity:.55}
 .ig-tile:hover svg{opacity:1}
 .ig-cta{text-align:center;margin-top:28px}
+.faq{padding:clamp(64px,9vw,112px) 0;background:var(--ivory-soft)}
+.faq-wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.faq h2{font-size:clamp(34px,4.4vw,58px);margin-top:1rem}
+.faq-item{border-top:1px solid rgba(34,26,21,.15);padding:1.25rem 0}
+.faq-item:last-child{border-bottom:1px solid rgba(34,26,21,.15)}
+.faq-item summary{cursor:pointer;font-family:var(--serif);font-size:21px;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';color:var(--coral);font-size:26px;line-height:1;transition:transform .3s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{margin-top:.9rem;color:rgba(34,26,21,.7);max-width:560px}
+@media(max-width:800px){.faq-wrap{grid-template-columns:1fr}}
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you test my gold without damaging it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our gold purity, diamond and gemstone testing is done so that the piece is not harmed, and you leave knowing exactly what you own."}}, {"@type": "Question", "name": "What jewellery repairs do you do?", "acceptedAnswer": {"@type": "Answer", "text": "Cleaning and polishing, ring resizing, chain repair, stone tightening, claw re-tipping and shank rebuilds."}}, {"@type": "Question", "name": "Can you restore or redesign an inherited piece?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We can restore an heirloom faithfully to how it was, or redesign it with care into something you will wear today. Pearl restringing is also part of our restoration work."}}, {"@type": "Question", "name": "How do I get a quote or start a repair?", "acceptedAnswer": {"@type": "Answer", "text": "Message us on WhatsApp at +234 (0) 810 600 4287 with a photo of your piece and a few words about what it needs. A master goldsmith will assess it and advise on the right course of work."}}, {"@type": "Question", "name": "Where are you based?", "acceptedAnswer": {"@type": "Answer", "text": "We are Heirlooms Goldsmith Nigeria Ltd, based in Lagos, Nigeria."}}, {"@type": "Question", "name": "Do you test diamonds and gemstones as well as gold?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We offer gold purity testing, diamond testing and gemstone testing."}}]}
+</script>
 </head>
 <body>
 
@@ -582,6 +596,25 @@
       <div class="step reveal d1"><b>02</b><h3>We assess</h3><p>A master goldsmith examines the piece and advises on the right course of work.</p></div>
       <div class="step reveal d2"><b>03</b><h3>At the bench</h3><p>The work is done slowly and by hand, with the care an heirloom deserves.</p></div>
       <div class="step reveal d3"><b>04</b><h3>Returned to you</h3><p>Your piece comes back ready to be worn, and ready to be passed on.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="reveal">
+      <p class="eyebrow">Questions</p>
+      <h2 class="display">Good to <em>know.</em></h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal"><summary>Can you test my gold without damaging it?</summary><p>Yes. Our gold purity, diamond and gemstone testing is done so that the piece is not harmed, and you leave knowing exactly what you own.</p></details>
+      <details class="faq-item reveal"><summary>What jewellery repairs do you do?</summary><p>Cleaning and polishing, ring resizing, chain repair, stone tightening, claw re-tipping and shank rebuilds.</p></details>
+      <details class="faq-item reveal"><summary>Can you restore or redesign an inherited piece?</summary><p>Yes. We can restore an heirloom faithfully to how it was, or redesign it with care into something you will wear today. Pearl restringing is also part of our restoration work.</p></details>
+      <details class="faq-item reveal"><summary>How do I get a quote or start a repair?</summary><p>Message us on WhatsApp at +234 (0) 810 600 4287 with a photo of your piece and a few words about what it needs. A master goldsmith will assess it and advise on the right course of work.</p></details>
+      <details class="faq-item reveal"><summary>Where are you based?</summary><p>We are Heirlooms Goldsmith Nigeria Ltd, based in Lagos, Nigeria.</p></details>
+      <details class="faq-item reveal"><summary>Do you test diamonds and gemstones as well as gold?</summary><p>Yes. We offer gold purity testing, diamond testing and gemstone testing.</p></details>
+      
     </div>
   </div>
 </section>
