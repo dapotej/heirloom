@@ -384,6 +384,15 @@
     .steps { grid-template-columns: 1fr; }
     .float-card { display: none; }
   }
+.insta{padding:clamp(64px,9vw,112px) 0}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:32px}
+@media(min-width:800px){.ig-grid{grid-template-columns:repeat(6,1fr)}}
+.ig-tile{position:relative;aspect-ratio:1;overflow:hidden;display:block;background:#221A15}
+.ig-tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s,opacity .3s}
+.ig-tile svg{position:absolute;inset:0;margin:auto;width:28px;height:28px;color:#F4ECDD;opacity:0;transition:opacity .3s}
+.ig-tile:hover img{transform:scale(1.06);opacity:.55}
+.ig-tile:hover svg{opacity:1}
+.ig-cta{text-align:center;margin-top:28px}
 </style>
 </head>
 <body>
@@ -455,7 +464,7 @@
 <section class="lineage" id="lineage">
   <div class="wrap lineage-grid">
     <div class="lineage-media reveal">
-      <img class="main" src="https://images.unsplash.com/photo-1786840320410-a7bec09c393c?auto=format&fit=crop&w=1000&h=1150&q=80" alt="A goldsmith cutting a ring with a jeweller's saw at the bench" loading="lazy">
+      <img class="main" src="https://images.unsplash.com/photo-1505421031134-e57263cae630?auto=format&fit=crop&crop=faces&w=1000&h=1150&q=80" alt="Portrait of a Nigerian woman in a patterned headwrap and beaded jewellery" loading="lazy">
       <div class="year-badge"><b>1918</b><span>Ijebu-Ode</span></div>
     </div>
     <div class="reveal d1">
@@ -481,7 +490,7 @@
     <div class="cards">
       <article class="card reveal">
         <div class="card-img">
-          <img src="https://images.unsplash.com/photo-1621926184057-c5e1ba8d6f6b?auto=format&fit=crop&w=800&h=640&q=75" alt="A jeweller assembling a bracelet at a bench" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1662434923031-b9bf1b6c10e2?auto=format&fit=crop&w=800&h=640&q=75" alt="A fine gold chain" loading="lazy">
           <div class="card-num">01</div>
         </div>
         <div class="card-body">
@@ -526,10 +535,10 @@
 <section class="gallery">
   <div class="wrap">
     <div class="bento">
-      <figure class="b-a reveal"><img src="https://images.unsplash.com/photo-1794905039155-3edfa77bdc76?auto=format&fit=crop&w=700&h=1100&q=75" alt="Gold diamond earring and rings" loading="lazy"></figure>
+      <figure class="b-a reveal"><img src="https://images.unsplash.com/photo-1770777352681-2fb5f5677d0f?auto=format&fit=crop&w=700&h=1100&q=75" alt="Woman in a gold gele with layered gold beads and bracelets" loading="lazy"></figure>
       <figure class="b-b reveal d1"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&h=600&q=75" alt="Pearl necklace with a diamond rose clasp" loading="lazy"></figure>
-      <figure class="b-c reveal d2"><img src="https://images.unsplash.com/photo-1791232776276-b18618605685?auto=format&fit=crop&w=700&h=1100&q=75" alt="Woman wearing layered gold jewellery" loading="lazy"></figure>
-      <figure class="b-d reveal d1"><img src="https://images.unsplash.com/photo-1786840320404-4c1c26980075?auto=format&fit=crop&w=1200&h=600&q=75" alt="Goldsmith using a jeweller's saw at the workbench" loading="lazy"></figure>
+      <figure class="b-c reveal d2"><img src="https://images.unsplash.com/photo-1631346543932-ce110c10dbec?auto=format&fit=crop&crop=faces&w=700&h=1100&q=75" alt="Smiling woman wearing gold hoop earrings, neck rings and rings" loading="lazy"></figure>
+      <figure class="b-d reveal d1"><img src="https://images.unsplash.com/photo-1786840320404-4c1c26980075?auto=format&fit=crop&w=1200&h=600&q=75" alt="A goldsmith at the bench cutting metal with a jeweller's saw" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -559,6 +568,26 @@
       <div class="step reveal d2"><b>03</b><h3>At the bench</h3><p>The work is done slowly and by hand, with the care an heirloom deserves.</p></div>
       <div class="step reveal d3"><b>04</b><h3>Returned to you</h3><p>Your piece comes back ready to be worn, and ready to be passed on.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta">
+  <div class="wrap">
+    <div class="section-head"><div class="reveal">
+      <p class="eyebrow">On Instagram</p>
+      <h2 class="display">Follow the work <em>@hgoldsmith.ng</em></h2>
+    </div></div>
+    <div class="ig-grid">
+      <a class="ig-tile reveal" href="https://instagram.com/hgoldsmith.ng" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="https://images.unsplash.com/photo-1783038312854-f84ae9a0cc2f?auto=format&fit=crop&w=500&h=500&q=70" alt="Woman in a gold gele" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+      <a class="ig-tile reveal" href="https://instagram.com/hgoldsmith.ng" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="https://images.unsplash.com/photo-1789799159571-a7a4a8cb7590?auto=format&fit=crop&w=500&h=500&q=70" alt="Diamond-set gold rings" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+      <a class="ig-tile reveal" href="https://instagram.com/hgoldsmith.ng" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="https://images.unsplash.com/photo-1654699991520-aaaf4dd2608b?auto=format&fit=crop&w=500&h=500&q=70" alt="Pearl necklace" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+      <a class="ig-tile reveal" href="https://instagram.com/hgoldsmith.ng" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="https://images.unsplash.com/photo-1611955167811-4711904bb9f8?auto=format&fit=crop&w=500&h=500&q=70" alt="Gold ring with clear stone" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+      <a class="ig-tile reveal" href="https://instagram.com/hgoldsmith.ng" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="https://images.unsplash.com/photo-1662434923031-b9bf1b6c10e2?auto=format&fit=crop&w=500&h=500&q=70" alt="Fine gold chain" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+      <a class="ig-tile reveal" href="https://instagram.com/hgoldsmith.ng" target="_blank" rel="noopener" aria-label="View on Instagram"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=500&h=500&q=70" alt="Pearls with a diamond clasp" loading="lazy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm0 1.8A4 4 0 0 0 3.8 7.8v8.4a4 4 0 0 0 4 4h8.4a4 4 0 0 0 4-4V7.8a4 4 0 0 0-4-4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zM17.3 5.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+      
+    </div>
+    <p class="ig-cta reveal"><a class="btn btn-ivory" style="background:var(--espresso,#221A15);color:#F4ECDD" href="https://instagram.com/hgoldsmith.ng" target="_blank" rel="noopener">Follow on Instagram</a></p>
   </div>
 </section>
 
@@ -598,7 +627,7 @@
     </div>
     <div class="foot-bottom">
       <span>© 2026 Heirlooms Goldsmith Nigeria Ltd. All rights reserved.</span>
-      <span>Photography via Unsplash: Madeline Liu, Spencer Liao, MedicAlert UK, Paige Johnson, Gary Yost, Caesar Akbar, Cornelia Ng, Diego Sánchez</span>
+      <span>Photography via Unsplash: Ayo Ogunseinde, Ben Iwara, Arnold Obizzy, Babarinde Tosin, Tahlia Doyle and others</span>
     </div>
   </div>
 </footer>
